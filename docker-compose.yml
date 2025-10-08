@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NODE_ENV: development
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: development
+      CHOKIDAR_USEPOLLING: "1"
+    ports:
+      - "${PORT:-4100}:4100"
+    command: npm run dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
